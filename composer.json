@@ -1,0 +1,14 @@
+{
+  "name": "jaizendra-netizen/campaign-roi-report",
+  "description": "PHP CLI and library: spend against revenue per campaign from a CSV, with ROI, ROAS and a verdict against the ROAS target you set.",
+  "type": "project",
+  "license": "MIT",
+  "homepage": "https://www.onegtmlab.dev/glossary/paid-media",
+  "keywords": ["roas", "roi", "paid-media", "campaigns", "gtm", "onegtmlab"],
+  "authors": [{"name": "OneGTMLab", "homepage": "https://www.onegtmlab.dev"}],
+  "require": { "php": ">=8.1" },
+  "autoload": { "psr-4": { "OneGTMLab\\CampaignRoi\\": "src/" } },
+  "bin": ["bin/campaign-roi"],
+  "scripts": { "test": "php tests/run.php" },
+  "support": { "source": "https://github.com/jaizendra-netizen/campaign-roi-report" }
+}

@@ -1,0 +1,28 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/CampaignRoi.php';
+
+use OneGTMLab\CampaignRoi\CampaignRoi;
+
+$args = array_slice($argv, 1);
+if (!$args || in_array('-h', $args, true) || in_array('--help', $args, true)) {
+    fwrite(STDERR, "usage: campaign-roi campaigns.csv [--target-roas 3]\nCSV columns: campaign, spend, revenue. More: https://www.onegtmlab.dev/glossary/paid-media\n");
+    exit(2);
+}
+$file = $args[0];
+$target = 3.0;
+if (($args[1] ?? '') === '--target-roas') {
+    $target = (float) ($args[2] ?? 3);
+}
+try {
+    $csv = @file_get_contents($file);
+    if ($csv === false) {
+        throw new \InvalidArgumentException("cannot read $file");
+    }
+    echo CampaignRoi::render(CampaignRoi::fromCsv($csv, $target), $target);
+} catch (\InvalidArgumentException $e) {
+    fwrite(STDERR, 'error: ' . $e->getMessage() . "\n");
+    exit(1);
+}

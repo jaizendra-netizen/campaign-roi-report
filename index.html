@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>campaign-roi-report | OneGTMLab</title>
+<meta name="description" content="PHP command line tool and library: ROI and ROAS per campaign from spend and revenue, with a verdict against your ROAS target.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">campaign-roi-report</h1>
+<p dir="auto">PHP command line tool and library. Give it a CSV of campaigns with spend and revenue and it prints ROI and ROAS for each one (repeated campaign rows are added together) and a verdict against the ROAS target you choose: on target, below target, losing money or no spend.</p>
+<p dir="auto">Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/paid-media">paid media</a>.</p>
+<h2 dir="auto">Install</h2>
+<pre class="notranslate"><code class="notranslate">composer require jaizendra-netizen/campaign-roi-report
+</code></pre>
+<h2 dir="auto">Use</h2>
+<p dir="auto">CSV columns: campaign, spend, revenue. The default target ROAS is 3.0; change it with --target-roas.</p>
+<pre class="notranslate"><code class="notranslate">$ php bin/campaign-roi sample.csv
+campaign                   spend   revenue     ROI   ROAS  verdict
+LinkedIn ads Q4            12000     30000    150%  2.50x  below target
+Webinar series              4000      5200     30%  1.30x  below target
+Retargeting                 4000      2700    -32%  0.68x  losing money
+Podcast sponsor             5000         0   -100%  0.00x  losing money
+ALL                        25000     37900     52%  1.52x  target ROAS 3.0x
+</code></pre>
+<h2 dir="auto">Test</h2>
+<pre class="notranslate"><code class="notranslate">php tests/run.php
+</code></pre>
+<p dir="auto">Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/campaign-roi-report">github.com/jaizendra-netizen/campaign-roi-report</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

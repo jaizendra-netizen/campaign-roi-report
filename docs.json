@@ -1,0 +1,10 @@
+{
+  "name": "campaign-roi-report",
+  "description": "PHP command line tool and library: ROI and ROAS per campaign from spend and revenue, with a verdict against your ROAS target.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
